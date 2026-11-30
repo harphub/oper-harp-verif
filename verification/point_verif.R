@@ -725,7 +725,7 @@ run_verif <- function(prm_info, prm_name) {
     vertical_coordinate = vertical_coordinate
   )
 
-  if (harp_parameter$accum > 0 && any(lead_list[[i]] * 3600 < harp_parameter$accum)) {
+  if (harp_parameter$accum > 0 && all(lead_list[[i]] * 3600 < harp_parameter$accum)) {
     warning_message <- paste0(
       "Cannot accumulate ",
       harpIO:::parse_accum(harp_parameter),
@@ -734,7 +734,7 @@ run_verif <- function(prm_info, prm_name) {
       harp_parameter$basename,
       " for lead time: ",
       lead_list[[i]],
-      "h. Skipping to next iteration."
+      "h. Skipping to next iteration.\n"
     )
     warning(warning_message, call. = FALSE, immediate. = TRUE)
     next()
