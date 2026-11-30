@@ -207,7 +207,7 @@ lt_batch_size   <- check_config_input(CONFIG,"verif","lead_time_batch_size",defa
 lead_time_aux   <- CONFIG$verif$lead_time_aux
 by_step         <- check_config_input(CONFIG,"verif","by_step")
 fcst_type       <- check_config_input(CONFIG,"verif","fcst_type",default="none")
-fcst_path       <- check_config_input(CONFIG,"verif","fcst_path")
+fcst_path       <- check_config_input(CONFIG,"verif","fcst_path",default="")
 fcst_template   <- check_config_input(CONFIG,"verif","fcst_template",default="fctable")
 fcst_format     <- check_config_input(CONFIG,"verif","fcst_format",default="fctable")
 obs_path        <- check_config_input(CONFIG,"verif","obs_path")
@@ -272,7 +272,13 @@ shifts_list     <- get_named_list(shifts,fcst_model,"shifts")
 fcst_template   <- get_named_list(fcst_template,fcst_model,"fcst_template",skip_parse=T)
 
 # Abort if directories do not exist
-check_dirs_exist(c(fcst_path,obs_path,verif_path))
+check_dir_list <- c(obs_path,verif_path)
+if (fcst_path == "") {
+  message("No fcst_path provided - file paths will be resolved by file_template only!")
+} else {
+  check_dir_list <- c(check_dir_list,fcst_path)
+}
+check_dirs_exist(check_dir_list)
 
 if ((!dir.exists(plot_output)) && (!(plot_output %in% c("default","png")))) {
   stop(plot_output," does not exist")

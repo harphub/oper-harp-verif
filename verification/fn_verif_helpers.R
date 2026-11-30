@@ -956,8 +956,7 @@ create_station_filter <- function(dttm,
     param <- "Pcp"
   }
   if (file_format != "fctable") {
-    message("File format ",file_format," not recognised in create_station_filter")
-    message("create_station_filter did not run and the FCTABLE read may not be optimal!\n")
+    message("create_station_filter only runs for file_format = fctable, skipping!\n")
     return(NA_character_)
   }
   
@@ -984,8 +983,7 @@ create_station_filter <- function(dttm,
                          MM,
                          paste0("FCTABLE_",param,"_",YYYY,MM,"_",HH,".sqlite"))
     } else {
-      message("File template ",file_template[[fm]]," not recognised in create_station_filter - add it!")
-      message("create_station_filter did not run and the FCTABLE read may not be optimal!\n")
+      message("create_station_filter only runs for file_template = fctable, skipping!\n")
       model_domain_min <- NA_character_
       break
     }
