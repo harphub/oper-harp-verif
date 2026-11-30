@@ -74,6 +74,16 @@ Refer to the [installation instructions](INSTALLATION.md) for details of how to 
   
 * **data (in sample_data folder)**
   
+** NB: This sample_data directory was removed in https://github.com/harphub/oper-harp-verif/pull/56 in order to reduce the size of the repo. However you can retreive this sample data by temporarily checking out tag v0.3.0 using the instructions below. You can then work with the sample data locally by moving it into your current version of oper-harp-verif, etc. **
+
+```
+cd /some/tmp/directory
+git clone git@github.com:harphub/oper-harp-verif.git
+cd oper-harp-verif
+git checkout tags/v0.3.0
+ls ACCORD_VS_202406/sample_data
+```
+
   This folder contains sample data which allows to test and run the functionality of spatial verification.
   
   NWP data in ``sample_data/deode/`` or ``sample_data/dini/``,
