@@ -201,6 +201,7 @@ ttime_start <- Sys.time()
 CONFIG          <- load_config(here::here(config_file))
 project_name    <- check_config_input(CONFIG,"verif","project_name")
 fcst_model      <- check_config_input(CONFIG,"verif","fcst_model")
+fcst_ref_model  <- check_config_input(CONFIG,"verif","fcst_ref_model",default=NULL)     
 lead_time_str   <- check_config_input(CONFIG,"verif","lead_time")
 lead_time_param  <- check_config_input(CONFIG,"verif","lead_time_param",default=NULL)
 lt_batch_size   <- check_config_input(CONFIG,"verif","lead_time_batch_size",default=NULL)
@@ -549,13 +550,22 @@ cmap <- try_model_colours(mc_file,cmap,fcst_model)
 #================================================#
 
 # Use param_csf defined when creating "params" above
-model_domain_min <- create_station_filter(start_date,
-                                          fcst_model,
-                                          param_csf,
-                                          fcst_path,
-                                          fcst_template,
-                                          fcst_format,
-                                          sl_dir)
+if (is.null(fcst_ref_model)) {
+  model_domain_min <- create_station_filter(start_date,
+                                            fcst_model,
+                                            param_csf,
+                                            fcst_path,
+                                            fcst_template,
+                                            fcst_format,
+                                            sl_dir)
+} else {
+  if (!(fcst_ref_model %in% fcst_model)) {
+    stop("fcst_ref_model ",fcst_ref_model," needs to exist in fcst_model!")
+  } else {
+    message("Assuming ",fcst_ref_model," is the model with the fewest number of stations")
+    model_domain_min <- fcst_ref_model
+  }
+}
 
 # Get members and lags corresponding to this model_domain_min
 if (!is.na(model_domain_min)) {
