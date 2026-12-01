@@ -1050,10 +1050,11 @@ run_verif <- function(prm_info, prm_name) {
       cat("An error was detected during join_to_fcst for",prm_name,"\n")
       cat("Here is the original message:\n")
       message(conditionMessage(cond))
-      cat("And here is what the obs dataframe looked like:\n")
-      print(obs)
-      cat("And here is the forecast dataframe:\n")
-      print(fcst)
+      cat("The obs dataframe has units",unique(obs$units),":\n")
+      cat("The fcst dataframe has the following units for each model:\n")
+      for (cm in names(fcst)){
+        cat(cm,"units:",unique(fcst[[cm]]$units),"\n")
+      }
       return(NULL)
     }
   )
