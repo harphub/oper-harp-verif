@@ -630,8 +630,14 @@ fn_station_selection <- function(domain_choice = "All_Domains",
   if (nrow(qwe) != nrow(qwe2)) {
     mult_ll_SIDS <- names(table(qwe$SID)[table(qwe$SID)>1])
     mult_ll      <- qwe %>% filter(SID %in% mult_ll_SIDS) %>% arrange(SID)
-    cat("Multiple lat/lon values for the following SIDs in the fcst_object:\n")
-    print(as.data.frame(mult_ll))
+    for (msid in unique(mult_ll$SID)) {
+      mlats <- mult_ll %>% dplyr::filter(SID == msid) %>% pull(lat) %>% unique()
+      mlons <- mult_ll %>% dplyr::filter(SID == msid) %>% pull(lon) %>% unique()
+      if ((length(mlats) != 1) || (length(mlons) != 1)) {
+        cat("Multiple lat/lon values for SID",msid,"in the fcst_object:\n")
+        print(mult_ll %>% dplyr::filter(SID == msid))
+      }
+    }
     cat("Using min lat/lon value in each case\n")
   }
   allstations <- qwe2
