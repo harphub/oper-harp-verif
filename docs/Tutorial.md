@@ -194,6 +194,7 @@ Create a configuration file for your project using the structure provided in the
 | verif$use_climatology | ava_acc_metric | What metric to use for "accuracy" in the activity vs accuracy plot | ava_acc_metric: "msss" |
 | verif | parallel_read | EXPERIMENTAL! Use the future and furrr packages to allow for parallel reading of the forecast databases. Default is FALSE. | parallel_read: FALSE |
 | verif | parallel_read_c | EXPERIMENTAL! Number of workers to use for parallel_read. | parallel_read_c: 4 |
+| verif | drop_any_na | The corresponding logical flag used by harpIO::read_point_forecast (see the help of that function for a description). Default is TRUE. | drop_any_na: FALSE |
 | pre   | fcst_model   | Carry out the vfld to database conversion for these forecast models. Note that this can differ from `verif:fcst_model` (e.g. the forecast database may already exist for some models, and you may want to skip regenerating these). | fcst_model: <br> - model_A  <br> - model_B | 
 | pre   | lead_time    | Which lead times to use when converting the vfld. Can differ from `verif:lead_time`. | lead_time: seq(0,48,1) |
 | pre   | lead_time_batch_size | Divides lead_time in batches of a specific size for processing. This can help to avoid Out of memory problems. | lead_time_batch_size: 7 |
