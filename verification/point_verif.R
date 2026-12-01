@@ -254,6 +254,7 @@ force_valid_thr <- check_config_input(CONFIG,"verif","force_valid_thr",default=F
 skip_qc         <- check_config_input(CONFIG,"verif","skip_qc",default=F)
 parallel_read   <- check_config_input(CONFIG,"verif","parallel_read",default=F)
 parallel_read_c <- check_config_input(CONFIG,"verif","parallel_read_c",default=-1)
+drop_any_na     <- check_config_input(CONFIG,"verif","drop_any_na",default=TRUE)
 plot_output     <- check_config_input(CONFIG,"post","plot_output",default="default")
 create_png      <- check_config_input(CONFIG,"post","create_png",default=T)
 use_parallel    <- check_config_input(CONFIG,"post","use_parallel",default=F)
@@ -707,7 +708,8 @@ run_verif <- function(prm_info, prm_name) {
                                NULL,
                                vertical_coordinate,
                                parallel_read = parallel_read,
-                               use_ml = FALSE)
+                               use_ml = FALSE, 
+                               drop_any_na = drop_any_na)
     
     if (is.null(fcst_tmp)) {
       message("Failure during the FCTABLE reading process for ",prm_name,
@@ -765,7 +767,8 @@ run_verif <- function(prm_info, prm_name) {
                          fcst_format,
                          stations_filter,
                          vertical_coordinate,
-                         parallel_read = parallel_read)
+                         parallel_read = parallel_read,
+                         drop_any_na = drop_any_na)
   
   if (is.null(fcst)) {
     message("Failure during the FCTABLE reading process for ",prm_name,

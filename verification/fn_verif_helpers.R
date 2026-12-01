@@ -1037,7 +1037,8 @@ try_rpforecast <- function(start_date,
                            stations,
                            vc,
                            parallel_read = FALSE,
-                           use_ml = NULL){
+                           use_ml = NULL,
+                           drop_any_na = TRUE){
   
   if (is.null(use_ml)){
     # With harp v0.3+ it's best to use merge lags directly when reading. Confirmed
@@ -1074,6 +1075,7 @@ try_rpforecast <- function(start_date,
             file_format         = file_format, 
             stations            = stations,
             get_lat_and_lon     = TRUE, # Useful when lat/lon missing from vobs files
+            drop_any_na         = drop_any_na,
             merge_lags          = ml,
             vertical_coordinate = vc
           ),
@@ -1105,6 +1107,7 @@ try_rpforecast <- function(start_date,
           file_format         = file_format,
           stations            = stations,
           get_lat_and_lon     = TRUE, # Useful when lat/lon missing from vobs files
+          drop_any_na         = drop_any_na,
           merge_lags          = ml,
           vertical_coordinate = vc
         )
@@ -1123,6 +1126,7 @@ try_rpforecast <- function(start_date,
           file_template       = file_template, 
           stations            = stations,
           get_lat_and_lon     = TRUE, # Useful when lat/lon missing from vobs files
+          drop_any_na         = drop_any_na,
           merge_lags          = ml,
           vertical_coordinate = vc
         )
