@@ -1,3 +1,20 @@
+---
+title: Point verificaiton and visualisation
+layout: default
+nav_order: 7
+---
+
+# Point verificaiton and visualisation
+{: .no_toc }
+
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
+---
+
 # Point verification
 
 Once the configuration file is set and the forecast and observation databases are created, the point verification can be carried out. 

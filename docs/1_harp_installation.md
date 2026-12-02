@@ -1,4 +1,19 @@
+---
+title: harp installation
+layout: default
+nav_order: 3
+---
+
 # harp installation instructions
+{: .no_toc }
+
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
+---
 
 The general instructions for installing harp can be found [here](https://harphub.github.io/harp/)
 and in the [2024 tutorial page](https://harphub.github.io/harp_training_2024/get-started.html#).
