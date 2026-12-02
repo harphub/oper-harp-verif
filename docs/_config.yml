@@ -1,0 +1,11 @@
+title: oper-harp-verif Documentation
+description: oper-harp-verif Documentation
+remote_theme: just-the-docs/just-the-docs
+
+plugins:
+  - jekyll-remote-theme
+
+search_enabled: true
+aux_links:
+  "View on GitHub":
+    - "https://github.com/harphub/oper-harp-verif"
