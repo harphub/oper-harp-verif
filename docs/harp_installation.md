@@ -12,9 +12,7 @@ nav_order: 3
 
 1. TOC
 {:toc}
-
 ---
-
 The general instructions for installing harp can be found [here](https://harphub.github.io/harp/)
 and in the [2024 tutorial page](https://harphub.github.io/harp_training_2024/get-started.html#).
 
@@ -26,20 +24,20 @@ The instructions below go through the install step-by-step, but you can also do 
 
 To create a new "renv" under directory "/your/new/renv", do the following from the root of this repo:
 
-```
+```bash
 cd install/atos
 ./renv_setup.R -r /your/new/renv
 ```
 
 To install CRAN packages in the renv, use:
 
-```
+```bash
 ./renv_setup.R -r /your/new/renv -c
 ```
 
 This will install the latest version of R packages listed in `latest_packages.R` and some specific R package versions listed in `specific_packages.R` (these packages are generally a bit awkward to install, such as "arrow"). The renv is completely isolated from your system libraries and cache, and as a result all packages must be built from source. This slows things down considerably; the time taken to install all CRAN packages is approx 35 mins. To confirm that your install worked as expected, simply run
 
-```
+```bash
 ./renv_setup.R -r /your/new/renv -c
 ```
 
@@ -64,28 +62,27 @@ Once you have the token, copy and paste it into the `GITHUB_PAT` at `install/ato
 
 Then install harp via:
 
-```
+```bash
 ./renv_setup.R -r /your/new/renv -H
 ```
 
 The harp install should take approximately 15 mins. You can confirm that the installation worked correctly by running the same command again, i.e.
 
-```
+```bash
 ./renv_setup.R -r /your/new/renv -H
 ```
 
 where harp packages will be skipped if they are found in the renv. If you need to change the branch of a specific harp package, you can do so by changing the options for `harp_version` in `specific_packages.R`. Note that if you want to re-install harp (e.g. if changing a branch or updating to the latest version), you should use
 
-```
+```bash
 ./renv_setup.R -r /your/new/renv -H -f
-
 ```
 
 where the `-f` flag forces that the harp packages are installed over an existing installation.  
 
 Finally, you can do all of this in one step by using:
 
-```
+```bash
 ./renv_setup.R -r /your/new/renv -c -H
 ```
 
@@ -95,7 +92,7 @@ but you should configure your Github personal access token before this.
 
 When submitting an R job via a shell script, you can use your renv by adding the following to your script:
 
-```
+```bash
 MY_VENV="/your/new/renv/renv/library/linux-rhel-8.10/R-4.4/x86_64-pc-linux-gnu/"
 module load R/4.4.3
 export R_LIBS_USER="${MY_VENV}"
@@ -104,7 +101,7 @@ export R_LIBS_USER="${MY_VENV}"
 If you want to use rstudio on Atos with your renv, you can do the following. It is highly recommended to be logged into Atos via the Linux VDI, otherwise rstudio is too laggy to use in practice. 
 
 -  Add the following to your .bashrc or .bash_profile:
-```
+```bash
 module load R
 module load rstudio
 module load R/4.4.3
@@ -112,12 +109,12 @@ alias rstu="rstudio > /dev/null 2>&1 &"
 ```
 - Make a directory for your R project e.g. /your/R/project.
 - Soft link your renv to this R project directory using `install/link_renv.sh` (usage below). This allows for your renv to be easily used in several places without going through the renv installation process again.
-```
+```bash
 ./link_renv.sh /your/new/renv /your/R/project
 ```
 - Open rstudio (e.g. via `rstu` alias), navigate to /your/R/project, and do "File -> New Project -> Existing Directory -> /your/R/project -> Create Project".
 - Rstudio will then restart. Now every time you load the R project via the `.Rproj` file in the directory your renv will be loaded in your Rstudio session. You can confirm that renv is loaded by inspecting `Sys.getenv("R_LIBS_USER")`; it should point to a renv path in /your/R/project, which is just a soft link to /your/new/renv. Note that if you try to install a new package in rstudio via `install.packages` or similar, you will get a message similar to:
-```
+```bash
 packages will be installed into "/your/new/renv/renv/..."
 ```
 which is the correct behaviour. You can test that harp is available in your session by using `library(harp)`.
@@ -133,16 +130,16 @@ Note also that the installation of the `tidyverse` package can sometimes be prob
 ## General information related to harp installation 
 
 In order to install the latest version of harp from the main branch in Github, you can use:
-``` r
+```r
 install.packages("remotes")
 remotes::install_github("harphub/harp")
 ```
 If you want to use a specific release of harp, you can use:
-``` r
+```r
 remotes::install_github("harphub/harp@v0.2.2")
 ```
 or a specific branch or a single repository:
-``` r
+```r
 remotes:install_github("harphub/harpPoint@develop")
 ```
 All development versions are in the "develop" branch for each of the harp packages. Note that harp installation can take some time, and you will be asked about updating dependencies.

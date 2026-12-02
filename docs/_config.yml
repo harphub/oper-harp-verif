@@ -2,6 +2,8 @@ title: oper-harp-verif Documentation
 description: oper-harp-verif Documentation
 remote_theme: just-the-docs/just-the-docs
 
+color_scheme: dark
+
 plugins:
   - jekyll-remote-theme
 

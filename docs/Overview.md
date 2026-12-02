@@ -12,10 +12,7 @@ nav_order: 2
 
 1. TOC
 {:toc}
-
 ---
-
-## Overview
 
 This repo allows users to construct a "standard" set of point verification results using [harp](https://harphub.github.io/harp/), a set of R packages developed within the ACCORD consortium for analysis, verification, and visualisation of NWP data. The typical RRJVSP workflow for deterministic or ensemble experiments is the following:
 - Convert HARMONIE-AROME vfld and vobs files to sqlite or parquet databases.  
@@ -32,7 +29,7 @@ A description of the contents of this repo is given below. Directories and files
 
 ### *ACCORD_VS_202406*
 
-The outcome of an ACCORD visiting scientist stay in 2024 on panelificaiton in harp.
+*The outcome of an ACCORD visiting scientist stay in 2024 on panelificaiton in harp.*
 
 ### config_files
 
@@ -64,7 +61,7 @@ Scripts to pre-process the data:
 
 ### *spatial_verif*
 
-Spatial verificaiton against radar data. Currently under development.
+*Spatial verificaiton against radar data. Currently under development.*
 
 ### verification
 
@@ -100,7 +97,7 @@ Plotting and visualization scripts:
 
 ## Package dependencies
 
-Instructions on how to install all of the packages required by this repo (specifically on Atos) are included [here](docs/harp_installation.md). More general instructions for harp installation can be found [here](https://harphub.github.io/harp_training_2024/get-started.html). Installation can take some time due to the larger number of dependencies. The latest release of the point verification scripts is compatible with harp version 0.3 and below. 
+Instructions on how to install all of the packages required by this repo (specifically on Atos) are included [here](https://harphub.github.io/oper-harp-verif/harp_installation.html). More general instructions for harp installation can be found [here](https://harphub.github.io/harp_training_2024/get-started.html). Installation can take some time due to the larger number of dependencies. The latest release of the point verification scripts is compatible with harp version 0.3 and below. 
 
-The packages required by this repo are given [here](install/atos/latest_packages.R) and [here](install/atos/specific_packages.R). See also the [harp installation documentation](docs/harp_installation.md) for futher information.
+The packages required by this repo are given [here](https://github.com/harphub/oper-harp-verif/blob/master/install/atos/latest_packages.R) and [here](https://github.com/harphub/oper-harp-verif/blob/master/install/atos/specific_packages.R). See also the [harp installation documentation](https://harphub.github.io/oper-harp-verif/harp_installation.html) for futher information.
 
