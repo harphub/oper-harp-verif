@@ -7,7 +7,7 @@ The scripts require vfld and vobs data (e.g. from a HARMONIE-AROME experiment), 
 - Point verification of deterministic or ensemble forecasts over multiple groups, producing verification rds files which can be visualised using ``harpVis::shiny_plot_point_verif``.
 - Plotting a set of standard verification scores, producing png files which can be visualised using the local shiny app provided in this repo.
 - Scorecard generation.
-- Extraction of point data from grib/ICM files.
+- Extraction of point data from grib/FA files.
 
 Please see the [documentation](https://harphub.github.io/oper-harp-verif/) for details on how to run the point verification workflow. Note that the scripts largely follow the methodology outlined in the harp [2022](https://harphub.github.io/harp-training-2022/index.html) and [2024](https://harphub.github.io/harp_training_2024/) training courses, to which users are referred to for background information. 
 

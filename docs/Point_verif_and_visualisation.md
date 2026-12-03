@@ -56,7 +56,7 @@ scale_fcst_specific = list("Model_A" = list(scaling = 10, new_units = "new_unit"
 scale_fcst_rest = list(scaling = 1, new_units = "new_unit", mult = TRUE)
 ```
 
-### `vc`#
+### `vc`
 The vertical coordinate. This is required to recognise upper-air variables over multiple levels e.g. `vc=pressure` for parameter `T`. For surface variables (e.g. T2m) or for a single level (e.g. T925), there is no need to set `vc`.
 
 Typically the `set_params.R` file does not need to be changed very often. By default `point_verif.R` reads parameter options from this file, but a custom parameter file can also be used by passing the `-params_file` option to `point_verif.R`. 
@@ -115,7 +115,7 @@ A logcial flag to indicate "rolling" verification. **default=FALSE**
 If `TRUE`, rolling verification will produce a reduced set of png files and will not produce rds files or scorecards. Generally rolling verification is restricted to a "short" (e.g. 7 days) near-real time period. This option is not compatible with `gen_sc_only=TRUE`.
 
 ### `-gen_sc_only`
-A logical flag to run scorecard generation (and plotting) only.**default=FALSE**
+A logical flag to run scorecard generation (and plotting) only. **default=FALSE**
 
 This may be useful in cases where point verification results have already been generated. This option is not compatible with `rolling_verif=TRUE`. 
 

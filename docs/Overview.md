@@ -14,8 +14,8 @@ nav_order: 2
 {:toc}
 ---
 
-This repo allows users to construct a "standard" set of point verification results using [harp](https://harphub.github.io/harp/), a set of R packages developed within the ACCORD consortium for analysis, verification, and visualisation of NWP data. The typical RRJVSP workflow for deterministic or ensemble experiments is the following:
-- Convert HARMONIE-AROME vfld and vobs files to sqlite or parquet databases.  
+This repo allows users to construct a "standard" set of point verification results using [harp](https://harphub.github.io/harp/), a set of R packages developed within the ACCORD consortium for analysis, verification, and visualisation of NWP data. The typical RRJVSP (Read forecasts, Read obs, Join, Verify, Save, and Plot) workflow for deterministic or ensemble experiments is the following:
+- Convert HARMONIE-AROME vfld and vobs files to sqlite or parquet databases (if required).  
 - Use the databases to perform point verification using harp over a standard set of groupings (e.g. ``lead_time``, ``SID``) for surface and upper-air parameters.
 - The point verification produces harp `.rds` files which can be visualised using `harpVis::shiny_plot_point_verif`.
 - If desired, a set of local png files are also produced for a standard set of verification scores. These pngs can be visualised in the simple shiny app provided in the repo.
