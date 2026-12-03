@@ -16,19 +16,23 @@ nav_order: 6
 ---
 
 The SID lists used during verification are controlled by the `verif:domains` and `verif:domains_UA` options in the config file (the latter applying to upper-air variables only if specified). These `domains` variables are essentially equivalent to `SURFSELECTION` and `TEMPSELECTION` in monitor. Setting:
-```
+
+```yaml
 domains:                                  
   - "All"
 ```
-will use all stations available in your data, and this will generally be sufficient for many cases. However there may be cases where verification over a specific subset of SIDs is desired. In monitor, various SID lists are defined in `scr/selection.pm`, whereas here the SID lists are controlled by `verification/fn_station_selection`. Information regarding the default domains/station lists available, and how to add new ones, is given below. Note that you can verify a single station by simply passing it's SID as an option to `verif:domains` or `verif:domains_UA` e.g. using
-```
+
+will use all stations available in your data, however in most cases verification over a specific subset of SIDs is desired. In monitor, various SID lists are defined in `scr/selection.pm`, whereas here the SID lists are controlled by `verification/fn_station_selection`. Information regarding the default domains/station lists available, and how to add new ones, is given below. Note that you can verify a single station by simply passing it's SID as an option to `verif:domains` or `verif:domains_UA` e.g. using
+
+```yaml
 domains:
   - "3953"
   - "3969"
 ```
+
 will verify the individual stations 3953 (Valentia) and 3969 (Dublin Airport). **Passing a list of stations e.g. c("3953","3969") directly in `verif:domains` will not work - you should add this SID list to `verification/fn_station_selection` as per the instructions below.**
 
-**Note: A new method to handle station selection has been added in which SID lists are generated on the fly during the verification process. The old methodology read SID lists from a static file, however this method is no longer recommended and is now deprecated. The documentation below cover both methodologies, starting with the new recommended method.**
+**Note: The current method to handle station selection is to generate SID lists on the fly during the verification process. The previous methodology to this was to read SID lists from a static file, however this method is no longer recommended and is now deprecated. The documentation below cover both methodologies, starting with the new recommended method.**
 
 ## Using SID lists generated on the fly (recommended method)
 
@@ -40,7 +44,7 @@ There are a number of default domains/lists already available in `fn_station_sel
 
 These lists are specfified explicitly in `fn_station_selection.R`, e.g.
 
-``` r
+```r
 DKlist    <- stats::setNames(tibble::as_tibble(
              c(06030,06041,06043,06049,06052,06058,06060,06070,06072,06073,
                06074,06079,06080,06081,06096,06102,06104,06110,06116,06118,
@@ -85,7 +89,7 @@ The current specific lists available are (see the function for SIDs used):
 
 To use any of these in your config file, simply use e.g.
 
-``` r
+```r
 domains:
  - "DKlist"
  - "EWGLAM"
@@ -97,7 +101,7 @@ domains:
 
 Domains based on lat/lon bounding boxes are defined in the variable `latlon_reserved_names`, i.e.:
 
-``` r
+```r
 latlon_reserved_names <- c("DINI","IE_EN","IS","NL","NL_OP","DK","IRL","IoI",
                            "IRL_SEA","IE_EN_2","NL_NS","SCD","FR","DE","Alps")
 ```
@@ -105,7 +109,7 @@ latlon_reserved_names <- c("DINI","IE_EN","IS","NL","NL_OP","DK","IRL","IoI",
 The bounding boxes themselves can be found in the function (see therein for north, south, east, and west), e.g.:
 
 
-``` r
+```r
 } else if (domain == "IE_EN") {  #Ireland+UK bounding box
         slat <- 50.0
         wlon <- -11.0
@@ -115,7 +119,7 @@ The bounding boxes themselves can be found in the function (see therein for nort
 
 To use any of these in your config file, simply use e.g.
 
-``` r
+```r
 domains:
  - "IE_EN"
  - "IRL"
@@ -125,7 +129,7 @@ domains:
 
 Various country-specific WMO SID ranges are already defined in the function, e.g. "FranceSynop" and "GermanySynop". These are listed in the variable `synop_reserved_names`, i.e.:
 
-``` r
+```r
 synop_reserved_names  <- paste0(c("France","Germany","Ireland","Norway",
                                   "Sweden","Finland","Iceland","Greenland",
                                   "Denmark","Netherlands","Spain",
@@ -135,7 +139,7 @@ synop_reserved_names  <- paste0(c("France","Germany","Ireland","Norway",
 
 The SID ranges are defined in the subfunction `filter_stations` as:
 
-``` r
+```r
 if (grepl("France",domain,fixed = "TRUE")) {
       SID_min <- 7001
       SID_max <- 7998
@@ -146,7 +150,7 @@ if (grepl("France",domain,fixed = "TRUE")) {
 
 To use any of these in your config file, simply use e.g.
 
-``` r
+```r
 domains:
  - "IrelandSynop"
  - "SpainSynop"
@@ -158,7 +162,7 @@ You can also generate SID lists based on polygon files (as in monitor). The poly
 - Ensure `DOMAIN.poly` exists in `verification/poly_files.
 - Use the following in your config file:
 
-``` r
+```yaml
 domains:
  - "DOMAIN"
 ```
@@ -174,7 +178,7 @@ Several quality control checks are carried out to ensure consistency of SID lat/
 ### Stations to remove
 
 You can define SIDs which should always be removed from the verification process by adding it to the `stations_always_rmv` variable in `fn_station_selection.R`. In addition, you can also define stations which should be removed for certain parameters, as controlled by the variable `stations_param_rmv`. For example, if you wan to remove SID=1234 for T2m and SID=5678 for Pmsl, use:
-``` r
+```r
 } else if (param == "T2m") {
   stations_param_rmv <- c(1234)
 } else if (param == "Pmsl") {
@@ -348,7 +352,7 @@ Generation of these SID lists requires the HARMONIE-AROME `allsynop.list` and `a
 To add a new SID list based on a lat/lon bounding box, the domain first needs to be added to the script with values for `slat, nlat` and `wlon, elon`. The new domain name also needs to be added to the variable `latlon_reserved_names`. Then to generate the list, or indeed to update an existing SID list in `verification/sid_lists.rds`, you can run:
 ``` r
 fn_station_selection("all_domains",
-		     generate_domains = TRUE,
+		                 generate_domains = TRUE,
                      domains_to_gen = "All",
                      plot_domains = TRUE,
                      sl_dir = "/path/to/allsynop.list",
@@ -391,7 +395,7 @@ fn_station_selection("Baltex",
                      domains_to_gen = "Baltex",
                      plot_domains = TRUE,
                      sl_dir = "/path/to/allsynop.list",
-	             poly_dir = "/path/to/poly_files",
+	                   poly_dir = "/path/to/poly_files",
                      sql_file = "/path/to/OBSTABLE",
                      domain_file = "sid_lists.rds",
                      multlatlon_rmv = TRUE)
@@ -404,6 +408,6 @@ Finally, by default `point_verif.R` does not run SID list generation based on bo
 # Get domains from station_selection
 cs_list <- fn_station_selection(base::setdiff(domains_to_run,"All"),
                                 param = prm_name,
-				domain_file = "tmp_sid_list.rds")
+                                domain_file = "tmp_sid_list.rds")
 )
 ```

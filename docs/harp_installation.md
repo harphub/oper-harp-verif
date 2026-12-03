@@ -119,6 +119,15 @@ packages will be installed into "/your/new/renv/renv/..."
 ```
 which is the correct behaviour. You can test that harp is available in your session by using `library(harp)`.
 
+### Using the harp module on Atos
+
+Instead of installing your own renv on Atos, users with `accord` group access can utilse an existing `harp` module which included all of the required packages:
+
+```bash
+module use /perm/acrd/apps/modulefiles
+module load harp
+```
+
 ## Install elsewhere
 
 You can follow the Atos installation tempalte when installing on your own system - it can follow the same process but may differ by system modules, specific R pacakge versions, etc.
