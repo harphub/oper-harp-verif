@@ -23,3 +23,7 @@ cd oper-harp-verif
 4) [Convert your vfld/vobs data to harp-readable databases if required.](https://harphub.github.io/oper-harp-verif/Pre_processing.html)
 
 5) [Run the point verification and visualise the results.](https://harphub.github.io/oper-harp-verif/Point_verif_and_visualisation.html)
+
+## Running into issues?
+
+Take a look through some of the [known issues and common questions](https://harphub.github.io/oper-harp-verif/Troubleshooting.html) or [raise an issue on the repo](https://github.com/harphub/oper-harp-verif/issues).
