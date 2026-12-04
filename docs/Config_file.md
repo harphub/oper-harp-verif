@@ -203,7 +203,7 @@ pre:
 ```
 
 ### `keep_uncort2m`
-Use the `keep_model_t2m` option in `harpIO::interpolate_opts`. Default is FALSE>.
+Use the `keep_model_t2m` option in `harpIO::interpolate_opts`. Default is FALSE.
 
 ```yaml
 pre:
@@ -261,7 +261,7 @@ verif:
 ### `lead_time_batch_size`
 Divides lead_time in batches of a specific size for processing. This can help to avoid Out of memory problems. 
 
-> [!NOTE]
+{: .note }
 > This is an experimental feature and is not compatible with some functionalities of the scripts e.g. scores by valid hour.
 
 ```yaml
@@ -382,7 +382,7 @@ verif:
 ### `shifts`
 How to shift forecasts forwards/backards in time for each model. Include a list if the shifts differ for each of the `verif:fcst_model`. Set to NULL to do nothing (i.e. default behaviour, equivalent to shifting by zero hours). Use digits only, where the shift is assumed to be in hours. Positive values shift forward in time, negative values backwards. 
 
-> [!NOTE]
+{: .note }
 > Experimental and for deterministic models only!
 
 Default:
@@ -549,7 +549,7 @@ The extra options are:
 
 ### `parallel_read` 
 
-> [!NOTE]
+{: .note }
 > Experimental! Use the `future` and `furrr` packages to allow for parallel reading of the forecast databases. Default is FALSE.
 
 ```yaml
@@ -559,7 +559,7 @@ verif:
 
 ### `parallel_read_c`
 
-> [!NOTE]
+{: .note }
 > Experimental! Number of workers to use for parallel_read.
 
 ```yaml
