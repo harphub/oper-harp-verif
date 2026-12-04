@@ -58,7 +58,10 @@ When creating a [classic personal access token](https://docs.github.com/en/authe
 - Expiration: "7 days"
 - Select scopes: No need to tick anything
 
-Once you have the token, copy and paste it into the `GITHUB_PAT` at `install/atos/.Renviron`. ***WARNING: DO NOT COMMIT THE UPDATED .Renviron FILE WITH YOUR GITHUB_PAT TO GITHUB!***
+Once you have the token, copy and paste it into the `GITHUB_PAT` at `install/atos/.Renviron`. 
+
+> [!WARNING]
+> DO NOT COMMIT THE UPDATED .Renviron FILE WITH YOUR GITHUB_PAT TO GITHUB!
 
 Then install harp via:
 
@@ -121,12 +124,13 @@ which is the correct behaviour. You can test that harp is available in your sess
 
 ### Using the harp module on Atos
 
-Instead of installing your own renv on Atos, users with `accord` group access can utilse an existing `harp` module which included all of the required packages:
-
-```bash
-module use /perm/acrd/apps/modulefiles
-module load harp
-```
+> [!TIP]
+> Instead of installing your own renv on Atos, users with `accord` group access can utilse an existing `harp` module which included all of the required packages:
+>
+> ```bash
+> module use /perm/acrd/apps/modulefiles
+> module load harp
+> ```
 
 ## Install elsewhere
 

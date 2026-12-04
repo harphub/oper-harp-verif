@@ -81,8 +81,8 @@ If `YYYYMM` is given then the last day and cycle of the month (i.e. lastday/23Z)
 ### `-params_file`
 The parameter list file containing parameter scalings, thresholds, etc. **default="verification/set_params.R"** 
 
-**Note: if you are making use of the `models_to_scale` or `scale_fcst_specific/rest` options in the parameter list file, it is best to create a new parameter list file and explicitly call this when you are running `point_verif.R`. Sharing a parameter list file with specific model scalings across different projects may be dangerous due to common models e.g. Model A is scaled for T2m in project X, but it is not scaled for T2m in project Y. Unfortunately creating new parameter lists for specific projects does introduce some code duplication.**
-
+> [!WARNING]
+> If you are making use of the `models_to_scale` or `scale_fcst_specific/rest` options in the parameter list file, it is best to create a new parameter list file and explicitly call this when you are running `point_verif.R`. Sharing a parameter list file with specific model scalings across different projects may be dangerous due to common models e.g. Model A is scaled for T2m in project X, but it is not scaled for T2m in project Y. Unfortunately creating new parameter lists for specific projects does introduce some code duplication.**
 
 ### `-params_list`
 Which parameters for verify. **default="T2m"**
@@ -123,7 +123,6 @@ This may be useful in cases where point verification results have already been g
 A logical flag to use the input `start_date` and `end_date` when naming the directories and png files associated with this verification. **default=TRUE**
 
 If set to `FALSE`, the data generated will use start and end dates corresponding to the first and last `fcst_dttm`, respectively, used in the verification for a given parameter. Therefore if set to `FALSE`, data may be stored in different directories for different parameters if the first and last `fcst_dttm` differs (this can happen in particular for precipitation). This option does not change the start/end dates in the rds filenames. 
-
 
 ### `-skip_aux_plots`
 A logical flag to skip calling of `fn_plot_aux_scores`. **default=FALSE**
@@ -167,9 +166,12 @@ By default the script assumes the following verificaiton for surface and upper-a
 - Surface: Data is grouped by `fcst_cycle` and the SID grouping specified by the `verif:domains` option in the config file (this is stored under the variable `station_group` in the scripts). Verification scores are then computed as a function of leadtime, valid date, and valid hour.
 - Upper air: Data is group by the SID grouping specified by the `verif:domains_UA` option and scores computed as a function of leadtime and valid hour. If `verif:domains_UA` is missing from the config (or set ot NULL), then `verif:domains` will be used for the SID grouping.
 
-### Using the forecast analysis as observations (experimental)
+### Using the forecast analysis as observations
 
-In certain cases you may want to compare model forecasts against model analyses (i.e. forecats at lead time = 0) instead of observations. This can be achieved by using the `verif$model_as_obs` config option along witht he associated name, path, and template options described on the config file section. For example, a typical use case here would be to read model analyses from forecast database at observation stations and then compare the model forecasts at the observation stations against these. All of the workflow proceeds as normal except that the observations are substitued for model analyses at observation stations. Should be considered as an experimental feature. 
+> [!NOTE]
+> This should be considered an experimental feature.
+
+In certain cases you may want to compare model forecasts against model analyses (i.e. forecats at lead time = 0) instead of observations. This can be achieved by using the `verif$model_as_obs` config option along witht he associated name, path, and template options described on the config file section. For example, a typical use case here would be to read model analyses from forecast database at observation stations and then compare the model forecasts at the observation stations against these. All of the workflow proceeds as normal except that the observations are substitued for model analyses at observation stations. 
 
 ### Output
 
@@ -230,7 +232,10 @@ runApp("visapp")
 
 In many cases you may want to associate a given forecast model with a fixed colour in the png plots e.g. "model_A" is always coloured red. There are two possible ways to do this, as outlined below. The first is a new more flexible approach using the config file option `post:mc_file` and is the preferred method. The second is a legacy approach using the config file option `post:cmap`. The latter functionality is retained for backwards compatibility.
 
-#### New method: Set model colours using a named list
+#### Set model colours using a named list
+
+> [!IMPORTANT]
+> This it the recommended method.
 
 The easiest approach is to simply create a file which contains a list named `model_colours` which specifies the colours associated with each model, e.g. see `visualization/model_colours/example.R`;
 
@@ -246,7 +251,10 @@ The below summarises what happens based on the intersection between `model_colou
 - If some of your forecast models are found in `model_colours`, but not all, then the specified colours are used for the known models while new colours are generated for the unknown models. The new colours are generated in such a way that they should be distinct from the specified colours.
 - If none of your forecast models are found in `model_colours`, then the scripting reverts back to using the `post:cmap` option and a warning message is issued.
 
-#### Legacy method: When the colour palette is set via via post:cmap
+#### When the colour palette is set via via post:cmap
+
+> [!IMPORTANT]
+> This is a legacy method and is superseeded by the `mc_file` method above.
 
 If you are not using the config file option `post:mc_file` as described above, then the colour palette used for the line colours is being specified via `post:cmap`. To then fix a forecast model to a certain colour in this palette, search for `model_names` in `visualization/fn_plot_helpers.R`, which defaults to:
 
