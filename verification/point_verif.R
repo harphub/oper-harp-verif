@@ -376,7 +376,7 @@ if (params_list == "ALL") {
 }
 
 # Make the grps for different verification types
-# If you are using lead_time_batch_size, do not group over valid_hour, valid_dttm
+# If you are using lead_time_batch_size, do not group over valid_hour, valid_dttm/ymd
 # as this is not handled correctly. Also turn off SID verif as this requires valid_hour, 
 # and do not run threshold verif over all lead times.
 if (!is.null(lt_batch_size)) {
@@ -1313,6 +1313,7 @@ run_verif <- function(prm_info, prm_name) {
                                      create_png = create_png,
                                      force_valid_thr = force_valid_thr,
                                      t_s_str = t_s_str,
+                                     valid_dttm_col = valid_dttm_col,
                                      run_sid = !skip_sid_verif)
     }
     et_verif <- Sys.time()

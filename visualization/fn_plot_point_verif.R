@@ -103,7 +103,7 @@ fn_plot_point_verif <- function(harp_verif_input,
                     paste0("bias",score_sep,"mae"),
                     "rmse")
 
-    # Scores as a fn of valid_dttm
+    # Scores as a fn of valid_dttm/ymd
     scores_vd  <- c(paste0("bias",score_sep,"stde"))
     
     # Scores as a fn of threshold
@@ -160,7 +160,7 @@ fn_plot_point_verif <- function(harp_verif_input,
     # then do something sensible from there).
     # There are several options available (note that the "p_*" 
     # refers to UA plotting):
-    # 1) "lead_time", "valid_dttm", "threshold", "p_leadtime"
+    # 1) "lead_time", "valid_dttm/ymd", "threshold", "p_leadtime"
     #   (here the groups are used for the x-axis)
     # 2) "SID" - For map scores
     # 3) "p_prof" - For UA profiles
@@ -199,7 +199,7 @@ fn_plot_point_verif <- function(harp_verif_input,
                     "fair_crps",
                     "spread_skill_ratio")
     
-    # Ensemble scores as a fn of valid_dttm
+    # Ensemble scores as a fn of valid_dttm/ymd
     scores_vd  <- c(paste0("mean_bias",score_sep,"stde"))
     
     # Ensemble scores as a fn of thresholds
@@ -718,7 +718,7 @@ fn_plot_point_verif <- function(harp_verif_input,
           } else {
             subtitle_str <- paste0(station," stations (",num_stations,") : ",cy_str)
           }
-          # Add in lead times used for valid_dttm
+          # Add in lead times used for valid_dttm/ymd
           if ((xgroup %in% c("valid_dttm","valid_ymd")) & (!is.null(alta))) {
             subtitle_str <- paste0(subtitle_str,": +",lt_used_fig)
           }
@@ -837,10 +837,10 @@ fn_plot_point_verif <- function(harp_verif_input,
               # Add in an extra check in case there is only one lead_time. In this
               # case the above filtering by != "All" will not work as "All" will not
               # exist for lead time, and you will end up including data for
-              # different valid_hour/valid_dttm if they exist
+              # different valid_hour/valid_dttm/ymd if they exist
               if (xgroup == "lead_time") {
                 if (length(unique(verif_III[[c_tstr]][["lead_time"]])) == 1) {
-                  # Only plot where valid_hour = valid_dttm = "All"
+                  # Only plot where valid_hour = valid_dttm/ymd = "All"
                   # This is normally the case for lead_time != "All"
                   cat("Special case where only a single lead time exists!\n")
                   if ("valid_hour" %in% names(verif_III[[c_tstr]])) {

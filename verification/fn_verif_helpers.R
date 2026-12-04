@@ -418,6 +418,7 @@ fn_run_verif_groups <- function(fcst = "",
                                 create_png = "",
                                 force_valid_thr = "",
                                 t_s_str = "",
+                                valid_dttm_col = "valid_dttm",
                                 run_sid = T){
   
   # Initialise output
@@ -489,7 +490,7 @@ fn_run_verif_groups <- function(fcst = "",
     grps_1 <- grps_param
   } else {
     if (force_valid_thr) {
-      cat("Using all groups (including valid_dttm/hour) for threshold scores\n")
+      cat("Using all groups (including valid_dttm/ymd/hour) for threshold scores\n")
       grps_1 <- grps_param
     } else {
       cat("Only grouping over lead_time for threshold scores\n")
@@ -504,10 +505,10 @@ fn_run_verif_groups <- function(fcst = "",
       verif_options_list)
   ) %>% fn_verif_rename(.,par_unit)
   
-  # Then compute summary scores for valid_dttm/hour
+  # Then compute summary scores for valid_dttm/ymd/hour
   # Only required if:
   # 1) threshold scores are activated
-  # 2) valid_dttm/hour have not been used above i.e. force_valid_thr=F
+  # 2) valid_dttm/ymd/hour have not been used above i.e. force_valid_thr=F
   if ((!is.null(thresholds_param)) &&
       (!force_valid_thr) &&
       (length(grps_param[!grepl("lead_time",grps_param)]) > 0)) {
@@ -523,9 +524,9 @@ fn_run_verif_groups <- function(fcst = "",
     ) %>% fn_verif_rename(.,par_unit)
     verif <- bind_point_verif(verif,verif_others) %>%
       select_list(-parameter)
-    # Add in valid_hour and valid_dttm = All 
+    # Add in valid_hour and valid_dttm/ymd = All 
     verif[[2]] <- verif[[2]] %>% mutate(valid_hour = "All",
-                                        valid_dttm = "All")
+                                        !!sym(valid_dttm_col) := "All")
     
     # After binding, it may be necesssary to switch "threshold" back to it's
     # original type (e.g. changed from dbl to "chr")
@@ -657,7 +658,7 @@ fn_run_verif_groups <- function(fcst = "",
         verif_alllt[[t_s_str]] <- dplyr::mutate(verif_alllt[[t_s_str]],
                                                 lead_time  = "All",
                                                 valid_hour = "All",
-                                                valid_dttm = "All") %>%
+                                                !!sym(valid_dttm_col) := "All") %>%
           dplyr::select(names(verif_toplot[[t_s_str]]))
         cat("Adding threshold scores over all lead_times\n")
         verif_toplot[[t_s_str]] <- dplyr::bind_rows(verif_toplot[[t_s_str]],
@@ -702,7 +703,7 @@ fn_run_verif_groups <- function(fcst = "",
 fn_verif_rename <- function(df,par_unit){
   
   for (ii in seq(1,length(df),1)) {
-    for (var_rename in c("fcst_cycle","station_group","valid_hour","valid_dttm","lead_time")) {
+    for (var_rename in c("fcst_cycle","station_group","valid_hour","valid_dttm","valid_ymd","lead_time")) {
       if (var_rename %in% names(df[[ii]])) {
         
         v_avail  <- unique(df[[ii]][[var_rename]])

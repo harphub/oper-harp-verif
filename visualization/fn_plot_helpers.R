@@ -635,7 +635,7 @@ fn_plot_point <- function(verif,
   }
   ptitle <- paste0(paste0(title_scores,collapse = ", ")," : ",title_str)
   
-  # Change point size if we are looking at valid_dttm
+  # Change point size if we are looking at valid_dttm/ymd
   if (xgroup %in% c("valid_dttm","valid_ymd")) {
     stroke_size <- 0
     point_size  <- 0
