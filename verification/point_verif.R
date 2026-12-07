@@ -265,6 +265,8 @@ mc_file         <- check_config_input(CONFIG,"post","mc_file",default=NULL)
 cmap            <- check_config_input(CONFIG,"post","cmap",default="Set2")
 cmap_hex        <- check_config_input(CONFIG,"post","cmap_hex",default="magma")
 map_cbar_d      <- check_config_input(CONFIG,"post","map_cbar_d",default=F)
+min_thr_cases   <- check_config_input(CONFIG,"post","min_thr_cases",default=20)
+min_ua_lt_cases <- check_config_input(CONFIG,"post","min_ua_lt_cases",default=100)
 create_scrd     <- check_config_input(CONFIG,"scorecards","create_scrd",default=F)
 
 # Convert members and lags to named lists for read_point_forecast
@@ -1539,6 +1541,8 @@ run_verif <- function(prm_info, prm_name) {
                                use_parallel  = use_parallel,
                                clim_name     = climatology_name_local,
                                plot_num_obs  = TRUE,
+                               min_thr_cases = min_thr_cases,
+                               min_ua_lt_cases = min_ua_lt_cases,
                                fcst          = fcst)
       if ((is.na(vertical_coordinate)) & (!is.null(verif_sid))) {
         fn_plot_point_verif(verif_sid,

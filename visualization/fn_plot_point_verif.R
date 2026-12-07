@@ -29,6 +29,8 @@ fn_plot_point_verif <- function(harp_verif_input,
                                      ava_metric = NULL,
                                      plot_num_obs = FALSE,
                                      all_possible_UA_vars = c("Z","T","RH","D","S","Q","Td"),
+                                     min_thr_cases = 20,
+                                     min_ua_lt_cases = 100,
                                      fcst = NULL){
  
   #=================================================#
@@ -77,14 +79,15 @@ fn_plot_point_verif <- function(harp_verif_input,
   #=================================================#
   
   # First the threshold cases filtering
-  verif <- filter_thr_cases(verif,fcst_type)
+  verif <- filter_thr_cases(verif,fcst_type,min_thr_cases = min_thr_cases)
     
   # Then the UA leadtime filtering
   verif <- filter_ua_cases(verif,
                            attr(verif,"parameter"),
                            fcst_type,
                            rolling_verif,
-                           all_possible_UA_vars)
+                           all_possible_UA_vars,
+                           min_cases_filter = min_ua_lt_cases)
   
   # Add in check on whether to split up threshold column
   verif <- fn_split_thr(verif)

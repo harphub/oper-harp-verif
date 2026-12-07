@@ -657,6 +657,24 @@ post:
   map_cbar_discrete: TRUE
 ```
 
+### `min_thr_cases`
+
+When plotting threshold scores, remove threshold values where the number of observed cases is less than this value. Default is 20. Has no effect if `min_thr_cases` is larger than the maximum number of observed cases over all thresholds.
+
+```yaml
+post:
+  min_thr_cases: 100
+```
+
+### `min_ua_lt_cases`
+
+When plotting upper-air pressure levels as a function of lead time, remove values where the number of cases is less than this value. Default is 100. Has no effect if `min_ua_lt_cases` is larger than the maximum number of cases over all lead times for a given pressure level.
+
+```yaml
+post:
+  min_ua_lt_cases: 100
+```
+
 ## `scorecards` options
 
 ### `create_scrd` 
