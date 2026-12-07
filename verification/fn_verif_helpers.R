@@ -423,7 +423,6 @@ fn_run_verif_groups <- function(fcst = "",
   
   # Initialise output
   verif        <- NULL
-  verif_toplot <- NULL
   verif_sid    <- NULL
   
   #================================================#
@@ -548,15 +547,13 @@ fn_run_verif_groups <- function(fcst = "",
     attr(verif,"par_unit") <- par_unit
   }
   
-  # Save object to one used for plotting and manipulate as required
-  verif_toplot <- verif
-  if (!is.null(verif_toplot[[t_s_str]])) {
-    verif_toplot[[t_s_str]][["lead_time"]] <- 
-      as.character(verif_toplot[[t_s_str]][["lead_time"]])
+  # Convert to character so binding later is safe
+  if (!is.null(verif[[t_s_str]])) {
+    verif[[t_s_str]][["lead_time"]] <- as.character(verif[[t_s_str]][["lead_time"]])
   }
   
   # Add all lead times used as an attribute
-  attr(verif_toplot,"all_lts_avail") <- as.character(sort(unique(fcst[[1]]$lead_time)))
+  attr(verif,"all_lts_avail") <- as.character(sort(unique(fcst[[1]]$lead_time)))
   
   #================================================#
   # RUN SID AND ALL THRESHOLD VERIFICATION FOR
@@ -659,38 +656,16 @@ fn_run_verif_groups <- function(fcst = "",
                                                 lead_time  = "All",
                                                 valid_hour = "All",
                                                 !!sym(valid_dttm_col) := "All") %>%
-          dplyr::select(names(verif_toplot[[t_s_str]]))
+          dplyr::select(names(verif[[t_s_str]]))
         cat("Adding threshold scores over all lead_times\n")
-        verif_toplot[[t_s_str]] <- dplyr::bind_rows(verif_toplot[[t_s_str]],
-                                                    verif_alllt[[t_s_str]])
+        verif[[t_s_str]] <- dplyr::bind_rows(verif[[t_s_str]],
+                                             verif_alllt[[t_s_str]])
       }
     } # threshold flag
-    
-    # Filter threshold scores to cases where we have a significant number of cases
-    min_thr_cases <- 20
-    if (!is.null(verif_toplot[[t_s_str]])) {
-      if (fcst_type == "det") {
-        obs_col_name <- "num_cases_for_threshold_observed"
-      } else if (fcst_type == "eps") {
-        obs_col_name <- "num_cases_observed"
-      } else {
-        stop("How did this happen?")
-      }
-      if (max(verif_toplot[[t_s_str]][[obs_col_name]]) < min_thr_cases) {
-        message(paste0("The max number of observed cases in the threshold scores = ",
-                       max(verif_toplot[[t_s_str]][[obs_col_name]]),
-                       " is less than min_thr_cases = ",min_thr_cases,
-                       ", skipping filtering!"))
-      } else {
-        verif_toplot[[t_s_str]] <- verif_toplot[[t_s_str]] %>% 
-          dplyr::filter(get(obs_col_name) >= min_thr_cases)
-      }
-    }
     
   } # is.na(vertical_coordinate)
   
   return(list("verif"        = verif,
-              "verif_toplot" = verif_toplot,
               "verif_sid"    = verif_sid))
   
 }

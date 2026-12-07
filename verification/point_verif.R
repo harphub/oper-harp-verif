@@ -260,7 +260,6 @@ plot_output     <- check_config_input(CONFIG,"post","plot_output",default="defau
 create_png      <- check_config_input(CONFIG,"post","create_png",default=T)
 use_parallel    <- check_config_input(CONFIG,"post","use_parallel",default=F)
 use_parallel_c  <- check_config_input(CONFIG,"post","use_parallel_c",default = -1)
-save_vofp       <- check_config_input(CONFIG,"post","save_vofp",default=F)
 save_sidrds     <- check_config_input(CONFIG,"post","save_sidrds",default=F)
 mc_file         <- check_config_input(CONFIG,"post","mc_file",default=NULL)
 cmap            <- check_config_input(CONFIG,"post","cmap",default="Set2")
@@ -1342,7 +1341,6 @@ run_verif <- function(prm_info, prm_name) {
     }
 
     verif <- purrr::map(verif_all, "verif") %>% list_to_harp_verif()
-    verif_toplot <- purrr::map(verif_all, "verif_toplot") %>% list_to_harp_verif()
     if (!is.null(verif_all[[1]]$verif_sid)) {
       verif_sid <- purrr::map(verif_all, "verif_sid") %>% list_to_harp_verif()
     } else {
@@ -1352,10 +1350,11 @@ run_verif <- function(prm_info, prm_name) {
     # If climatology is available, compute some skill scores relative to this
     if (use_climatology_local) {
       
+      verif_clim <- verif
       if (verif_fcst_type == "det") {
-        verif_toplot[[1]] <- verif_toplot[[1]] %>% 
+        verif_clim[[1]] <- verif_clim[[1]] %>% 
           dplyr::mutate(mse = (rmse)**2)
-        verif_ss_clim <- verif_toplot[[1]] %>%
+        verif_ss_clim <- verif_clim[[1]] %>%
           dplyr::filter(fcst_model == climatology_name) %>%
           dplyr::mutate(mse_clm = mse) %>%
           dplyr::select(-fcst_model,-bias,-rmse,-mae,-stde,-mse)
@@ -1366,10 +1365,10 @@ run_verif <- function(prm_info, prm_name) {
           verif_ss_clim <- verif_ss_clim %>% dplyr::select(-mse_bias,-mse_var,-mse_miss,-corr,-act,-varr)
         }
         cnames = setdiff(intersect(colnames(verif_ss_clim),
-                                   colnames(verif_toplot[[1]])),
+                                   colnames(verif_clim[[1]])),
                          c("fcst_model","mse_clm"))
-        verif_toplot[[1]] <- dplyr::inner_join(
-          verif_toplot[[1]],
+        verif_clim[[1]] <- dplyr::inner_join(
+          verif_clim[[1]],
           verif_ss_clim,
           relationship = "many-to-one",
           by = cnames
@@ -1379,7 +1378,7 @@ run_verif <- function(prm_info, prm_name) {
       
       # Then remove climatology from plotting if desired
       if (!clim_in_plots) {
-        verif_toplot <- verif_toplot %>%
+        verif_clim <- verif_clim %>%
           harpPoint::filter_list(fcst_model != climatology_name)
         if ((is.na(vertical_coordinate)) & (!is.null(verif_sid))) {
           verif_sid    <- verif_sid %>%
@@ -1394,11 +1393,11 @@ run_verif <- function(prm_info, prm_name) {
           cat("Did not find ava_model",ava_model,"in the NFA data - skipping AVA plot!\n")
         } else {
           # Grab accuracy data from computed scores
-          if (!(ava_acc_metric) %in% colnames(verif_toplot[[1]])) {
+          if (!(ava_acc_metric) %in% colnames(verif_clim[[1]])) {
             cat("Did not find accuracy metric",ava_acc_metric,"for the AVA plots, skipping!\n")
           } else {
             
-            acc_data <- verif_toplot[[1]] %>%
+            acc_data <- verif_clim[[1]] %>%
               dplyr::filter(lead_time %in% unique(nfa$lead_time),
                             station_group %in% unique(nfa$station_group),
                             fcst_model %in% unique(nfa$fcst_model))
@@ -1463,7 +1462,7 @@ run_verif <- function(prm_info, prm_name) {
             nfa <- nfa %>% dplyr::select(all_of(cols_to_sel))
             
             # Then pass to plotting
-            verif_ava <- verif_toplot
+            verif_ava <- verif_clim
             if (length(verif_ava) > 1) {
               verif_ava[[2]] <- NULL
             }
@@ -1518,24 +1517,16 @@ run_verif <- function(prm_info, prm_name) {
     # CALL PLOTTING SCRIPT FOR DIFFERENT GROUPS
     #================================================#
   
-    # When plotting, filter out situations where very few cases exist
-    # Only do this for UA leadtime scores, generaly not required for surface
-    if (rolling_verif) {
-      min_cases_filter <- 1
-    } else {
-      min_cases_filter <- 100
-    }
-    
-    if (prm_name %in% all_possible_UA_vars) {
-      verif_toplot <- filter_verif(verif_toplot,
-                                   ft_str,
-                                   min_cases_filter)
-    }
-    
     st_plot <- Sys.time()
     if (create_png) {
       
-      fn_plot_point_verif(verif_toplot,
+      if (exists("verif_clim")) {
+        df_to_plot <- verif_clim
+      } else {
+        df_to_plot <- verif
+      }
+      
+      fn_plot_point_verif(df_to_plot,
                                plot_output,
                                valid_dttm_col = valid_dttm_col,
                                png_projname  = png_projname,
@@ -1596,10 +1587,10 @@ run_verif <- function(prm_info, prm_name) {
                                  verif_path = verif_path)
       }
       
-      # Save the verification object used for plotting pngs if desired
-      if (save_vofp) {
-        vtpname <- paste(project_name,prm_name,start_date,end_date,sep = "_")
-        saveRDS(object = verif_toplot,
+      # Save the verification object used for climatology scores
+      if (exists("verif_clim")) {
+        vtpname <- paste(project_name,prm_name,start_date,end_date,"climscores",sep = "_")
+        saveRDS(object = verif_clim,
                 file   = file.path(plot_output,
                                    paste0(vtpname,".rds")))
       }

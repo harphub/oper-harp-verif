@@ -617,14 +617,6 @@ post:
   use_parallel_c: 4
 ```
 
-### `save_vofp`
-Flag to indicate if the verification object used for creating pngs should be saved. Useful for generating images at a later stage. Files will be stored in `post:plot_output`/`verif:project_name`. Default is FALSE.
-
-```yaml
-post:
-  save_vofp: TRUE
-```
-
 ### `save_sidrds`
 Flag to indicate if the verification object used for SID scores (i.e. maps) should be saved. May be useful for investigating issues with certain stations. Files will be store in `post:plot_output`/`verif:project_name`. Default is FALSE.
 

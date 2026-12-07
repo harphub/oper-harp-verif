@@ -28,6 +28,7 @@ fn_plot_point_verif <- function(harp_verif_input,
                                      ava_ref = NULL,
                                      ava_metric = NULL,
                                      plot_num_obs = FALSE,
+                                     all_possible_UA_vars = c("Z","T","RH","D","S","Q","Td"),
                                      fcst = NULL){
  
   #=================================================#
@@ -70,6 +71,20 @@ fn_plot_point_verif <- function(harp_verif_input,
   } else {
     stop("Input does not look like a harpPoint verification object, aborting")
   }
+  
+  #=================================================#
+  # APPLY FILTERING OF NUM CASES, SPLIT THRESHOLD COL
+  #=================================================#
+  
+  # First the threshold cases filtering
+  verif <- filter_thr_cases(verif,fcst_type)
+    
+  # Then the UA leadtime filtering
+  verif <- filter_ua_cases(verif,
+                           attr(verif,"parameter"),
+                           fcst_type,
+                           rolling_verif,
+                           all_possible_UA_vars)
   
   # Add in check on whether to split up threshold column
   verif <- fn_split_thr(verif)
@@ -1212,8 +1227,11 @@ fn_plot_point_verif <- function(harp_verif_input,
                                                          p == pl)
                 } else {
                   verif_III    <- harpPoint::filter_list(verif_II,
-                                                         p == pl,
+                                                         p == pl)
+                  if ("valid_hour" %in% cnames) {
+                    verif_III  <- harpPoint::filter_list(verif_III,
                                                          valid_hour == "All")
+                  }
                 }
                 param_rename <- paste0(stringr::str_to_title(param),pl)
                 c_title_str  <- gsub(paste0(stringr::str_to_title(param)," : "),
