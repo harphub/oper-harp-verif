@@ -575,6 +575,14 @@ verif:
   drop_any_na: FALSE
 ```
 
+### `lt_grp_only`
+Logical flag to only use `lead_time` as the time grouping variable. Default is FALSE.
+
+```yaml
+verif:
+  lt_grp_only: FALSE
+```
+
 ## `post` options
 
 ### `plot_output`

@@ -255,6 +255,7 @@ skip_qc         <- check_config_input(CONFIG,"verif","skip_qc",default=F)
 parallel_read   <- check_config_input(CONFIG,"verif","parallel_read",default=F)
 parallel_read_c <- check_config_input(CONFIG,"verif","parallel_read_c",default=-1)
 drop_any_na     <- check_config_input(CONFIG,"verif","drop_any_na",default=TRUE)
+lt_grp_only     <- check_config_input(CONFIG,"verif","lt_grp_only",default=FALSE)
 plot_output     <- check_config_input(CONFIG,"post","plot_output",default="default")
 create_png      <- check_config_input(CONFIG,"post","create_png",default=T)
 use_parallel    <- check_config_input(CONFIG,"post","use_parallel",default=F)
@@ -396,10 +397,15 @@ if (!is.null(lt_batch_size)) {
   message("To disable this warning, use lead_time_batch_size: NULL")
   message("===== END OF WARNING FOR lead_time_batch_size =====")
 } else {
-  grps_surface_default   <- harpCore::make_verif_groups(c("lead_time",
-                       "valid_hour","valid_dttm"),c("fcst_cycle","station_group"))
-  grps_UA_default        <- harpCore::make_verif_groups(c("lead_time",
-                       "valid_hour"),c("fcst_cycle","station_group"))
+  if (lt_grp_only) {
+    sfc_time_vars <- "lead_time"
+    ua_time_vars  <- "lead_time"
+  } else {
+    sfc_time_vars <- c("lead_time","valid_hour","valid_dttm")
+    ua_time_vars  <- c("lead_time","valid_hour")
+  }
+  grps_surface_default   <- harpCore::make_verif_groups(sfc_time_vars,c("fcst_cycle","station_group"))
+  grps_UA_default        <- harpCore::make_verif_groups(ua_time_vars,c("fcst_cycle","station_group"))
   grps_SID_default       <- list("SID",c("SID","valid_hour"))
   grps_threshold_default <- list("station_group",c("station_group","fcst_cycle"))
 }
