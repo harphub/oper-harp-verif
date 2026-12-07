@@ -213,6 +213,7 @@ fn_plot_point_verif <- function(harp_verif_input,
                     paste0("mean_bias",score_sep,"stde"),
                     paste0("rmse",score_sep,"spread"),
                     "crps",
+                    "rmse",
                     "spread",
                     "fair_crps",
                     "spread_skill_ratio")
@@ -255,7 +256,8 @@ fn_plot_point_verif <- function(harp_verif_input,
     if (compare_mbr000) {
       scores_lt <- c(scores_lt,
                      paste0("ctrlbias",score_sep,"rmse"),
-                     paste0("ctrlbias",score_sep,"stde"))
+                     paste0("ctrlbias",score_sep,"stde"),
+                     "ctrlrmse")
       scores_vd <- c(scores_vd,
                      paste0("ctrlbias",score_sep,"stde"))
       scores_mp <- c(scores_mp,
