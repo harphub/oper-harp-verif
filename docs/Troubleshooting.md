@@ -18,6 +18,9 @@ nav_order: 8
 
 You may need to adjust the scaling applied to your models and observations via the [set_params.R](https://harphub.github.io/oper-harp-verif/Point_verif_and_visualisation.html#set_paramsr) file.
 
+{: .note }
+> It is advisable to apply forecast/observations scaling to ensure consistent units instead of forcing the forecast and observation join (via `harpCore::join_to_fcst`).
+
 ## Warning message about `readLines(file, warn = readLines.warn)`
 
 This has no material impact and is just due to the fact that there is no carriage return after the entry in your config file. To get rid fo this error, ensure there is a empty line at the end of your config file.

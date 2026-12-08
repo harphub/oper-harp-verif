@@ -10,10 +10,11 @@ Welcome to the oper-harp-verif documentation. Use the sidebar to navigate throug
 
 ## Getting started
 
-1) Clone this repo:
+1) Clone this repo and get the latest tag:
 ```bash
 git clone git@github.com:harphub/oper-harp-verif.git
 cd oper-harp-verif
+git checkout tags/v0.3.1
 ```
 
 2) [Install harp and required packages.](https://harphub.github.io/oper-harp-verif/harp_installation.html)
