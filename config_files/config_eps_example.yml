@@ -82,7 +82,6 @@ post:
   create_png: TRUE
   use_parallel: FALSE                       # Flag to turn on parallel image generation
   use_parallel_c: 4                         # If use_parallel=TRUE, how many cores to use for image generation
-  save_vofp: TRUE                           # Save the verification object used for plotting pngs (over station groups)
   save_sidrds: FALSE                        # Save the verification object used for individual SID scores (i.e. maps)
   mc_file: "example.R"                      # Assign model colours according to this file. Must exist in visualisation/model_colours. Set to NULL to use "cmap" instead.
   cmap: "trubetskoy"                        # A palette from RColorBrewer or trubetskoy (in pals). Defaults to Set2. Not used if "model_colours" is set.

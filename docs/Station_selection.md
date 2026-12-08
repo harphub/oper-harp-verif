@@ -32,10 +32,10 @@ domains:
 
 will verify the individual stations 3953 (Valentia) and 3969 (Dublin Airport).
 
-> [!WARNING]
+{: .note }
 > Passing a list of stations e.g. c("3953","3969") directly in `verif:domains` will not work - you should add this SID list to `verification/fn_station_selection` as per the instructions below.**
 
-> [!IMPORTANT]
+{: .important }
 > The current method to handle station selection is to generate SID lists on the fly during the verification process. The previous methodology to this was to read SID lists from a static file, however this method is no longer recommended and is now deprecated. The documentation below cover both methodologies, starting with the new recommended method.
 
 ## Using SID lists generated on the fly (recommended method)
@@ -99,7 +99,7 @@ domains:
  - "EWGLAM"
 ```
 
-> [!NOTE]
+{: .note }
 > The Coastal_All list is indicative only and should be changed by users based on their needs. At the moment it only contains stations pertinent to UWC-W.
 
 #### Domains based on lat/lon bounding boxes
@@ -233,7 +233,7 @@ When this methodology is used, the SID lists used for each parameter will be sav
 
 ## Read SID lists from a static file (no longer recommended)
 
-> [!CAUTION]
+{: .warning }
 > ALL INFORMATION HENCEFORTH IS DEPRECATED
 
 ### Default domains/lists

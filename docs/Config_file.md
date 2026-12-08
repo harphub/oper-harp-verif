@@ -203,7 +203,7 @@ pre:
 ```
 
 ### `keep_uncort2m`
-Use the `keep_model_t2m` option in `harpIO::interpolate_opts`. Default is FALSE>.
+Use the `keep_model_t2m` option in `harpIO::interpolate_opts`. Default is FALSE.
 
 ```yaml
 pre:
@@ -261,7 +261,7 @@ verif:
 ### `lead_time_batch_size`
 Divides lead_time in batches of a specific size for processing. This can help to avoid Out of memory problems. 
 
-> [!NOTE]
+{: .note }
 > This is an experimental feature and is not compatible with some functionalities of the scripts e.g. scores by valid hour.
 
 ```yaml
@@ -382,7 +382,7 @@ verif:
 ### `shifts`
 How to shift forecasts forwards/backards in time for each model. Include a list if the shifts differ for each of the `verif:fcst_model`. Set to NULL to do nothing (i.e. default behaviour, equivalent to shifting by zero hours). Use digits only, where the shift is assumed to be in hours. Positive values shift forward in time, negative values backwards. 
 
-> [!NOTE]
+{: .note }
 > Experimental and for deterministic models only!
 
 Default:
@@ -549,7 +549,7 @@ The extra options are:
 
 ### `parallel_read` 
 
-> [!NOTE]
+{: .note }
 > Experimental! Use the `future` and `furrr` packages to allow for parallel reading of the forecast databases. Default is FALSE.
 
 ```yaml
@@ -559,7 +559,7 @@ verif:
 
 ### `parallel_read_c`
 
-> [!NOTE]
+{: .note }
 > Experimental! Number of workers to use for parallel_read.
 
 ```yaml
@@ -573,6 +573,14 @@ The corresponding logical flag used by `harpIO::read_point_forecast` (see the he
 ```yaml
 verif:
   drop_any_na: FALSE
+```
+
+### `lt_grp_only`
+Logical flag to only use `lead_time` as the time grouping variable. Default is FALSE.
+
+```yaml
+verif:
+  lt_grp_only: FALSE
 ```
 
 ## `post` options
@@ -607,14 +615,6 @@ If `use_parallel=TRUE`, how many cores to use in parallel? Be conservative (e.g.
 ```yaml
 post:
   use_parallel_c: 4
-```
-
-### `save_vofp`
-Flag to indicate if the verification object used for creating pngs should be saved. Useful for generating images at a later stage. Files will be stored in `post:plot_output`/`verif:project_name`. Default is FALSE.
-
-```yaml
-post:
-  save_vofp: TRUE
 ```
 
 ### `save_sidrds`
@@ -655,6 +655,24 @@ Logcial flag to indicate if a discrete colourbar (with fixed breaks and bounds) 
 ```yaml
 post:
   map_cbar_discrete: TRUE
+```
+
+### `min_thr_cases`
+
+When plotting threshold scores, remove threshold values where the number of observed cases is less than this value. Default is 20. Has no effect if `min_thr_cases` is larger than the maximum number of observed cases over all thresholds.
+
+```yaml
+post:
+  min_thr_cases: 100
+```
+
+### `min_ua_lt_cases`
+
+When plotting upper-air pressure levels as a function of lead time, remove values where the number of cases is less than this value. Default is 100. Has no effect if `min_ua_lt_cases` is larger than the maximum number of cases over all lead times for a given pressure level.
+
+```yaml
+post:
+  min_ua_lt_cases: 100
 ```
 
 ## `scorecards` options

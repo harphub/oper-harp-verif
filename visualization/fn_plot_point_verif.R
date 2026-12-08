@@ -28,6 +28,9 @@ fn_plot_point_verif <- function(harp_verif_input,
                                      ava_ref = NULL,
                                      ava_metric = NULL,
                                      plot_num_obs = FALSE,
+                                     all_possible_UA_vars = c("Z","T","RH","D","S","Q","Td"),
+                                     min_thr_cases = 20,
+                                     min_ua_lt_cases = 100,
                                      fcst = NULL){
  
   #=================================================#
@@ -71,6 +74,21 @@ fn_plot_point_verif <- function(harp_verif_input,
     stop("Input does not look like a harpPoint verification object, aborting")
   }
   
+  #=================================================#
+  # APPLY FILTERING OF NUM CASES, SPLIT THRESHOLD COL
+  #=================================================#
+  
+  # First the threshold cases filtering
+  verif <- filter_thr_cases(verif,fcst_type,min_thr_cases = min_thr_cases)
+    
+  # Then the UA leadtime filtering
+  verif <- filter_ua_cases(verif,
+                           attr(verif,"parameter"),
+                           fcst_type,
+                           rolling_verif,
+                           all_possible_UA_vars,
+                           min_cases_filter = min_ua_lt_cases)
+  
   # Add in check on whether to split up threshold column
   verif <- fn_split_thr(verif)
 
@@ -103,7 +121,7 @@ fn_plot_point_verif <- function(harp_verif_input,
                     paste0("bias",score_sep,"mae"),
                     "rmse")
 
-    # Scores as a fn of valid_dttm
+    # Scores as a fn of valid_dttm/ymd
     scores_vd  <- c(paste0("bias",score_sep,"stde"))
     
     # Scores as a fn of threshold
@@ -160,7 +178,7 @@ fn_plot_point_verif <- function(harp_verif_input,
     # then do something sensible from there).
     # There are several options available (note that the "p_*" 
     # refers to UA plotting):
-    # 1) "lead_time", "valid_dttm", "threshold", "p_leadtime"
+    # 1) "lead_time", "valid_dttm/ymd", "threshold", "p_leadtime"
     #   (here the groups are used for the x-axis)
     # 2) "SID" - For map scores
     # 3) "p_prof" - For UA profiles
@@ -195,11 +213,12 @@ fn_plot_point_verif <- function(harp_verif_input,
                     paste0("mean_bias",score_sep,"stde"),
                     paste0("rmse",score_sep,"spread"),
                     "crps",
+                    "rmse",
                     "spread",
                     "fair_crps",
                     "spread_skill_ratio")
     
-    # Ensemble scores as a fn of valid_dttm
+    # Ensemble scores as a fn of valid_dttm/ymd
     scores_vd  <- c(paste0("mean_bias",score_sep,"stde"))
     
     # Ensemble scores as a fn of thresholds
@@ -237,7 +256,8 @@ fn_plot_point_verif <- function(harp_verif_input,
     if (compare_mbr000) {
       scores_lt <- c(scores_lt,
                      paste0("ctrlbias",score_sep,"rmse"),
-                     paste0("ctrlbias",score_sep,"stde"))
+                     paste0("ctrlbias",score_sep,"stde"),
+                     "ctrlrmse")
       scores_vd <- c(scores_vd,
                      paste0("ctrlbias",score_sep,"stde"))
       scores_mp <- c(scores_mp,
@@ -718,7 +738,7 @@ fn_plot_point_verif <- function(harp_verif_input,
           } else {
             subtitle_str <- paste0(station," stations (",num_stations,") : ",cy_str)
           }
-          # Add in lead times used for valid_dttm
+          # Add in lead times used for valid_dttm/ymd
           if ((xgroup %in% c("valid_dttm","valid_ymd")) & (!is.null(alta))) {
             subtitle_str <- paste0(subtitle_str,": +",lt_used_fig)
           }
@@ -837,10 +857,10 @@ fn_plot_point_verif <- function(harp_verif_input,
               # Add in an extra check in case there is only one lead_time. In this
               # case the above filtering by != "All" will not work as "All" will not
               # exist for lead time, and you will end up including data for
-              # different valid_hour/valid_dttm if they exist
+              # different valid_hour/valid_dttm/ymd if they exist
               if (xgroup == "lead_time") {
                 if (length(unique(verif_III[[c_tstr]][["lead_time"]])) == 1) {
-                  # Only plot where valid_hour = valid_dttm = "All"
+                  # Only plot where valid_hour = valid_dttm/ymd = "All"
                   # This is normally the case for lead_time != "All"
                   cat("Special case where only a single lead time exists!\n")
                   if ("valid_hour" %in% names(verif_III[[c_tstr]])) {
@@ -1212,8 +1232,11 @@ fn_plot_point_verif <- function(harp_verif_input,
                                                          p == pl)
                 } else {
                   verif_III    <- harpPoint::filter_list(verif_II,
-                                                         p == pl,
+                                                         p == pl)
+                  if ("valid_hour" %in% cnames) {
+                    verif_III  <- harpPoint::filter_list(verif_III,
                                                          valid_hour == "All")
+                  }
                 }
                 param_rename <- paste0(stringr::str_to_title(param),pl)
                 c_title_str  <- gsub(paste0(stringr::str_to_title(param)," : "),

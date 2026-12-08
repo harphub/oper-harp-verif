@@ -81,7 +81,7 @@ If `YYYYMM` is given then the last day and cycle of the month (i.e. lastday/23Z)
 ### `-params_file`
 The parameter list file containing parameter scalings, thresholds, etc. **default="verification/set_params.R"** 
 
-> [!WARNING]
+{: .note }
 > If you are making use of the `models_to_scale` or `scale_fcst_specific/rest` options in the parameter list file, it is best to create a new parameter list file and explicitly call this when you are running `point_verif.R`. Sharing a parameter list file with specific model scalings across different projects may be dangerous due to common models e.g. Model A is scaled for T2m in project X, but it is not scaled for T2m in project Y. Unfortunately creating new parameter lists for specific projects does introduce some code duplication.**
 
 ### `-params_list`
@@ -168,7 +168,7 @@ By default the script assumes the following verificaiton for surface and upper-a
 
 ### Using the forecast analysis as observations
 
-> [!NOTE]
+{: .note }
 > This should be considered an experimental feature.
 
 In certain cases you may want to compare model forecasts against model analyses (i.e. forecats at lead time = 0) instead of observations. This can be achieved by using the `verif$model_as_obs` config option along witht he associated name, path, and template options described on the config file section. For example, a typical use case here would be to read model analyses from forecast database at observation stations and then compare the model forecasts at the observation stations against these. All of the workflow proceeds as normal except that the observations are substitued for model analyses at observation stations. 
@@ -234,7 +234,7 @@ In many cases you may want to associate a given forecast model with a fixed colo
 
 #### Set model colours using a named list
 
-> [!IMPORTANT]
+{: .important }
 > This it the recommended method.
 
 The easiest approach is to simply create a file which contains a list named `model_colours` which specifies the colours associated with each model, e.g. see `visualization/model_colours/example.R`;
@@ -253,7 +253,7 @@ The below summarises what happens based on the intersection between `model_colou
 
 #### When the colour palette is set via via post:cmap
 
-> [!IMPORTANT]
+{: .important }
 > This is a legacy method and is superseeded by the `mc_file` method above.
 
 If you are not using the config file option `post:mc_file` as described above, then the colour palette used for the line colours is being specified via `post:cmap`. To then fix a forecast model to a certain colour in this palette, search for `model_names` in `visualization/fn_plot_helpers.R`, which defaults to:

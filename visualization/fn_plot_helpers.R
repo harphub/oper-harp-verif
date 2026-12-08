@@ -9,6 +9,66 @@
 numbers_only <- function(x) !grepl("\\D", x)
 
 #================================================#
+# FILTER NUMBER OF CASES FOR THRESHOLD SCORES
+#================================================#
+
+filter_thr_cases <- function(verif,
+                             fcst_type,
+                             min_thr_cases = 20) {
+  
+  # Filter threshold scores to cases where we have a significant number of cases
+  t_s_str <- paste0(fcst_type,"_threshold_scores")
+  if (!is.null(verif[[t_s_str]])) {
+    if (fcst_type == "det") {
+      obs_col_name <- "num_cases_for_threshold_observed"
+    } else if (fcst_type == "eps") {
+      obs_col_name <- "num_cases_observed"
+    } else {
+      stop("How did this happen?")
+    }
+    if (max(verif[[t_s_str]][[obs_col_name]]) < min_thr_cases) {
+      message(paste0("The max number of observed cases in the threshold scores = ",
+                     max(verif[[t_s_str]][[obs_col_name]]),
+                     " is less than min_thr_cases = ",min_thr_cases,
+                     ", skipping filtering!"))
+    } else {
+      verif[[t_s_str]] <- verif[[t_s_str]] %>% 
+        dplyr::filter(get(obs_col_name) >= min_thr_cases)
+    }
+  }
+  
+  return(verif)
+  
+}
+
+#================================================#
+# FILTER UA LEADTIME SCORES TO MIN CASES
+#================================================#
+
+filter_ua_cases <- function(verif,
+                            param,
+                            fcst_type,
+                            rolling_verif,
+                            all_possible_UA_vars,
+                            min_cases_filter = 100){
+
+  # When plotting, filter out situations where very few cases exist
+  # Only do this for UA leadtime scores, generally not required for surface
+  if (rolling_verif) {
+    min_cases_filter <- 1
+  }
+  
+  if (param %in% all_possible_UA_vars) {
+    verif <- filter_verif(verif,
+                          fcst_type,
+                          min_cases_filter)
+  }
+  
+  return(verif)
+  
+}
+
+#================================================#
 # GENERATE SCORECARD PLOTS
 #================================================#
 
@@ -635,7 +695,7 @@ fn_plot_point <- function(verif,
   }
   ptitle <- paste0(paste0(title_scores,collapse = ", ")," : ",title_str)
   
-  # Change point size if we are looking at valid_dttm
+  # Change point size if we are looking at valid_dttm/ymd
   if (xgroup %in% c("valid_dttm","valid_ymd")) {
     stroke_size <- 0
     point_size  <- 0
