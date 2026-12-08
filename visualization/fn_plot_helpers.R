@@ -2754,11 +2754,11 @@ get_param_classes <- function(param,par_unit,score = "freq") {
       brks <- seq(0,10,1)
     }
     
-    if (par_unit %in% c("g/kg","g kg-1")) {
+    if (par_unit %in% c("g/kg","g kg-1","gkg-1")) {
       scale_fac   <- 1
       scale_mult  <- T
       scale_round <- 0
-    } else if (par_unit %in% c("kg/kg","kg kg-1")) {
+    } else if (par_unit %in% c("kg/kg","kg kg-1","kgkg-1")) {
       scale_fac   <- 1/1000
       scale_mult  <- T
       scale_round <- 4
@@ -2779,11 +2779,11 @@ get_param_classes <- function(param,par_unit,score = "freq") {
       brks <- seq(0,15,1)
     }
     
-    if (par_unit %in% c("m/s","m s-1")) {
+    if (par_unit %in% c("m/s","m s-1","ms-1")) {
       scale_fac   <- 1
       scale_mult  <- T
       scale_round <- 0
-    } else if (par_unit %in% c("km/h","km h-1")) {
+    } else if (par_unit %in% c("km/h","km h-1","kmh-1")) {
       scale_fac   <- 3.6
       scale_mult  <- T
       scale_round <- 1
@@ -2825,7 +2825,7 @@ get_param_classes <- function(param,par_unit,score = "freq") {
     }
     
     # No alternative units
-    if (par_unit %in% c("percent","%")) {
+    if (par_unit %in% c("percent","%","per")) {
       scale_fac   <- 1
       scale_mult  <- T
       scale_round <- 0
@@ -2901,7 +2901,7 @@ get_param_classes <- function(param,par_unit,score = "freq") {
       scale_fac   <- 1
       scale_mult  <- T
       scale_round <- 0
-    } else if (par_unit %in% c("percent","%")) {
+    } else if (par_unit %in% c("percent","%","per")) {
       scale_fac   <- 12.5
       scale_mult  <- T
       scale_round <- 2
@@ -2920,7 +2920,7 @@ get_param_classes <- function(param,par_unit,score = "freq") {
       brks <- c(seq(0,10,2),12.5,15,17.5,20,25,30,35)
     }
     
-    if (par_unit %in% c("kg/m^2","kg m-2")) {
+    if (par_unit %in% c("kg/m^2","kg m-2","kgm-2")) {
       scale_fac   <- 1
       scale_mult  <- T
       scale_round <- 0
