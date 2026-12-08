@@ -512,7 +512,9 @@ fn_run_verif_groups <- function(fcst = "",
       (!force_valid_thr) &&
       (length(grps_param[!grepl("lead_time",grps_param)]) > 0)) {
     # First store the threshold type in verif
+    if (length(verif) > 1) {
     vttype <- typeof(verif[[2]]$threshold[[1]])
+    }
     
     verif_others <- do.call(
       get(verif_fn),
@@ -523,6 +525,8 @@ fn_run_verif_groups <- function(fcst = "",
     ) %>% fn_verif_rename(.,par_unit)
     verif <- bind_point_verif(verif,verif_others) %>%
       select_list(-parameter)
+    
+    if (length(verif) > 1) {
     # Add in valid_hour and valid_dttm/ymd = All 
     verif[[2]] <- verif[[2]] %>% mutate(valid_hour = "All",
                                         !!sym(valid_dttm_col) := "All")
@@ -541,6 +545,7 @@ fn_run_verif_groups <- function(fcst = "",
       } else {
         stop("Why are we here?")
       }
+    }
     }
     
     # par_unit missing after binding
