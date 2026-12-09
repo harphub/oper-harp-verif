@@ -606,6 +606,7 @@ fn_plot_point <- function(verif,
   clim_name    <- fxoption_list$clim_name
   ava_ref      <- fxoption_list$ava_ref
   ava_metric   <- fxoption_list$ava_metric
+  quant_range  <- fxoption_list$quant_range
   if (all(grepl("_scores",names(verif)))) {
     df <- verif[[paste0(c_ftyp,"_",c_typ,"_scores")]]
   } else {
@@ -691,6 +692,13 @@ fn_plot_point <- function(verif,
       if (!is.null(ava_ref)) {
         subtitle_str <- paste0(subtitle_str," : Relative to ",ava_ref)
       }
+    } else if (title_scores == "Quantile coverage") {
+      title_scores <- "% of obs in quantile range"
+      if (!is.null(quant_range)) {
+        subtitle_str <- paste0(subtitle_str,
+                               " : Quantile range ",quant_range[1]," - ",quant_range[2])
+      }
+      yl <- paste0("%")
     }
   }
   ptitle <- paste0(paste0(title_scores,collapse = ", ")," : ",title_str)

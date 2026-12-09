@@ -31,6 +31,7 @@ fn_plot_point_verif <- function(harp_verif_input,
                                      all_possible_UA_vars = c("Z","T","RH","D","S","Q","Td"),
                                      min_thr_cases = 20,
                                      min_ua_lt_cases = 100,
+                                     quant_range = NULL,
                                      fcst = NULL){
  
   #=================================================#
@@ -216,7 +217,8 @@ fn_plot_point_verif <- function(harp_verif_input,
                     "rmse",
                     "spread",
                     "fair_crps",
-                    "spread_skill_ratio")
+                    "spread_skill_ratio",
+                    "quantile_coverage")
     
     # Ensemble scores as a fn of valid_dttm/ymd
     scores_vd  <- c(paste0("mean_bias",score_sep,"stde"))
@@ -467,8 +469,9 @@ fn_plot_point_verif <- function(harp_verif_input,
                         "thr_brks"     = attributes(verif)$thr_brks,
                         "clim_name"    = clim_name,
                         "ava_ref"      = ava_ref,
-                        "ava_metric"   = ava_metric)
-  
+                        "ava_metric"   = ava_metric,
+                        "quant_range"  = quant_range)
+
   #=====================================================#
   # NOW DO THE PLOTTING
   # "xgroup" DECIDES WHAT HAPPENS HERE

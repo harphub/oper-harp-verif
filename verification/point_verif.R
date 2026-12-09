@@ -54,6 +54,7 @@ source(here::here("visualization/fn_plot_helpers.R"))
 source(here::here("visualization/fn_scorecard_signif.R"))
 source(here::here("visualization/fn_plot_signif_diff.R"))
 source(here::here("visualization/fn_plot_tile_scorecard.R"))
+source(here::here("verification/new_det_ens_scores.R"))
 
 # Turn off the "summarise() has grouped by ..." messages from summarise
 options(dplyr.summarise.inform = FALSE)
@@ -256,6 +257,10 @@ parallel_read   <- check_config_input(CONFIG,"verif","parallel_read",default=F)
 parallel_read_c <- check_config_input(CONFIG,"verif","parallel_read_c",default=-1)
 drop_any_na     <- check_config_input(CONFIG,"verif","drop_any_na",default=TRUE)
 lt_grp_only     <- check_config_input(CONFIG,"verif","lt_grp_only",default=FALSE)
+quant_range     <- check_config_input(CONFIG,"verif","quant_range",default=NULL)
+if (!is.null(quant_range)) {
+  quant_range <- eval(parse(text = quant_range))
+}
 plot_output     <- check_config_input(CONFIG,"post","plot_output",default="default")
 create_png      <- check_config_input(CONFIG,"post","create_png",default=T)
 use_parallel    <- check_config_input(CONFIG,"post","use_parallel",default=F)
@@ -1321,6 +1326,7 @@ run_verif <- function(prm_info, prm_name) {
                                      force_valid_thr = force_valid_thr,
                                      t_s_str = t_s_str,
                                      valid_dttm_col = valid_dttm_col,
+                                     quant_range = quant_range,
                                      run_sid = !skip_sid_verif)
     }
     et_verif <- Sys.time()
@@ -1543,6 +1549,7 @@ run_verif <- function(prm_info, prm_name) {
                                plot_num_obs  = TRUE,
                                min_thr_cases = min_thr_cases,
                                min_ua_lt_cases = min_ua_lt_cases,
+                               quant_range   = quant_range,
                                fcst          = fcst)
       if ((is.na(vertical_coordinate)) & (!is.null(verif_sid))) {
         fn_plot_point_verif(verif_sid,
@@ -1564,6 +1571,9 @@ run_verif <- function(prm_info, prm_name) {
                                      paste0(sidname,".rds")))
         }
       }
+      
+      message("Saved pngs to:")
+      message(plot_output)
     }
     
     et_plot <- Sys.time()

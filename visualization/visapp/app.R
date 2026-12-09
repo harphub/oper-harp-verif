@@ -362,7 +362,8 @@ all_ens_ssum_scores      <- list("Spread Skill"              = paste0("rmse",sco
                                  "Mean Frequency Bias"       = "freq_bias-cls",
                                  "Mean Scatterplot"          = "scatterplot-NA",
                                  "Mean Q-Q"                  = "quant-qobs",
-                                 "Mean Q-Q diff"             = "qdiff-qobs"
+                                 "Mean Q-Q diff"             = "qdiff-qobs",
+                                 "Quantile coverage"         = "quantile_coverage-lt"
 )
 
 # Ensemble control member

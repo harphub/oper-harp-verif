@@ -583,6 +583,20 @@ verif:
   lt_grp_only: FALSE
 ```
 
+### `quant_range`
+Quantile range used when computing the number of observations which fall within quantiles `[quant_range[1],quant_range[2]]` of the ensemble forecasts. Uses the `quantile_coverage` implementation in `verification/new_det_ens_scores.R` (see therein for details). Only relevant for ensemble models. Default is NULL i.e. this score is not computed by default.
+
+Find % of obs falling within the 5-95th percentiles:
+```yaml
+verif:
+  quant_range: c(0.05,0.95)
+```
+Find % of obs falling within the ensemble range:
+```yaml
+verif:
+  quant_range: c(0,1)
+```
+
 ## `post` options
 
 ### `plot_output`
