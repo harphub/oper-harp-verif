@@ -419,6 +419,7 @@ fn_run_verif_groups <- function(fcst = "",
                                 force_valid_thr = "",
                                 t_s_str = "",
                                 valid_dttm_col = "valid_dttm",
+                                quant_range = NULL,
                                 run_sid = T){
   
   # Initialise output
@@ -447,6 +448,13 @@ fn_run_verif_groups <- function(fcst = "",
                                   include_low     = FALSE,
                                   verify_members  = TRUE,
                                   hexbin          = FALSE)
+    if (!is.null(quant_range)) {
+      verif_options_list$new_ens_score <- "quantile_coverage"
+      # In score opts, provide one entry for each element only, do not
+      # use c(a,b) as it will fail at threshold scores
+      verif_options_list$new_ens_score_opts <- list(quant_l = quant_range[1],
+                                                    quant_h = quant_range[2])
+    }
   } else if (fcst_type == "det") {
     verif_fn              <- "det_verify"
     verif_options_list    <- list(parameter   = {{prm_name}},
