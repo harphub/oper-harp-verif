@@ -21,7 +21,7 @@ filter_thr_cases <- function(verif,
   if (!is.null(verif[[t_s_str]])) {
     if (fcst_type == "det") {
       obs_col_name <- "num_cases_for_threshold_observed"
-    } else if (fcst_type == "eps") {
+    } else if (fcst_type == "ens") {
       obs_col_name <- "num_cases_observed"
     } else {
       stop("How did this happen?")
