@@ -1124,7 +1124,7 @@ run_verif <- function(prm_info, prm_name) {
                                  valid_hour = sprintf("%02d",valid_hour))
   if (valid_dttm_col == "valid_ymd" ){
     fcst <- harpPoint::mutate_list(fcst,
-                                   valid_ymd = as.Date(valid_dttm))
+                                   valid_ymd = as.POSIXct(as.Date(valid_dttm)))
   }
   
   # If UA variable, restrict to main valid hours i.e. 00, 06, 12, 18 Z
